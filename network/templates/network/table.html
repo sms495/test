@@ -1,0 +1,66 @@
+{% extends "network/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="table-responsive">
+        <table class="table table-hover border">
+            <thead class="table-success">
+            <tr>
+                <th>Наименование продукта</th>
+                <th>Модель</th>
+                <th>Дата выхода</th>
+                <th>Владелец / Поставщик</th>
+                <th>Действие</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for product in products %}
+                <!-- Секция для Заводов -->
+                {% for factory in product.factory_set.all %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.model }}</td>
+                    <td>{{ product.date_release|date:"d.m.Y" }}</td>
+                    <td>{{ factory.name }} (Завод)</td>
+                    <td>
+                        <a href="{% url 'network:purchase_view' %}?selection=product_{{ product.id }}_fact_{{ factory.id }}"
+                           class="btn btn-success">Купить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                <!-- Секция для Сетей -->
+                {% for net in product.network_set.all %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.model }}</td>
+                    <td>{{ product.date_release|date:"d.m.Y" }}</td>
+                    <td>{{ net.name }} (Сеть)</td>
+                    <td>
+                        <a href="{% url 'network:purchase_view' %}?selection=product_{{ product.id }}_net_{{ net.id }}"
+                           class="btn btn-success">Купить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                <!-- Секция для ИП -->
+                {% for ent in product.entrepreneur_set.all %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.model }}</td>
+                    <td>{{ product.date_release|date:"d.m.Y" }}</td>
+                    <td>{{ ent.name }} (ИП)</td>
+                    <td>
+                        <a href="{% url 'network:purchase_view' %}?selection=product_{{ product.id }}_ent_{{ ent.id }}"
+                           class="btn btn-success">Купить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% empty %}
+                <tr><td colspan="5">Продукты не найдены.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

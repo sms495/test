@@ -1,0 +1,28 @@
+{% extends 'network/base.html' %}
+{% block content %}
+<div class="container mt-4 ">
+    <h2>Отчет по задолженностям</h2>
+    <table class="table">
+        <thead class="table-success">
+            <tr>
+                <th>Поставщик</th>
+                <th>Покупатель</th>
+                <th>Задолженность (руб.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in elements %}
+            <tr>
+                <!-- item.supplier обращается к GenericForeignKey -->
+                <td>{{ item.supplier.name }}</td>
+                <!-- Использование __str__ модели (выведет "Сеть: Название" или "ИП: Название") -->
+                <td>{{ item }}</td>
+                <td>{{ item.debt }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-center">Задолженностей не найдено</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

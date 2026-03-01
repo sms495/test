@@ -1,0 +1,20 @@
+{% extends "network/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2>Добавить новый продукт</h2>
+        <hr>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                {{ form.as_p }}
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">Сохранить</button>
+                <a href="{% url 'network:base' %}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

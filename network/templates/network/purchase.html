@@ -1,0 +1,55 @@
+{% extends "network/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h4>Оформление заказа</h4>
+        </div>
+        <div class="card-body">
+            <form method="post" action="{% url 'network:create_order' %}">
+                {% csrf_token %}
+
+                <!-- Скрытые данные о выбранном продукте и поставщике -->
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <input type="hidden" name="supplier_type" value="{{ supplier_type }}">
+                <input type="hidden" name="supplier_id" value="{{ supplier.id }}">
+
+                <div class="mb-4">
+                    <h5>Товар: <span class="text-muted">{{ product.name }} ({{ product.model }})</span></h5>
+                    <p>Поставщик: <strong>{{ supplier.name }}</strong></p>
+                </div>
+
+                <div class="mb-3">
+                    <label for="buyer" class="form-label">Выберите покупателя:</label>
+                    <select name="buyer_choice" id="buyer" class="form-select" required>
+                        <option value="" selected disabled>-- Выберите сеть или ИП --</option>
+                        <optgroup label="Розничные сети">
+                            {% for net in buyers_networks %}
+                            <option value="net_{{ net.id }}">{{ net.name }}</option>
+                            {% endfor %}
+                        </optgroup>
+                        <optgroup label="Индивидуальные предприниматели">
+                            {% for ent in buyers_ents %}
+                            <option value="ent_{{ ent.id }}">{{ ent.name }}</option>
+                            {% endfor %}
+                        </optgroup>
+                    </select>
+                    <div class="form-text text-danger">* Заводы не могут выступать в роли покупателя.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Сумма задолженности (условно):</label>
+                    <input type="number" step="0.01" name="debt_amount" class="form-control" placeholder="0.00"
+                           required>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'network:base' %}" class="btn btn-secondary">Отменить</a>
+                    <button type="submit" class="btn btn-success">Создать заказ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<div class="container mt-5">
+    <form method="post" style="max-width: 300px; margin: auto;">
+        {% csrf_token %}
+        <h2 class="h3 mb-3 fw-normal">Вход в систему</h2>
+
+        <div class="form-group mb-2">
+            <input type="text" name="username" class="form-control" placeholder="Логин" required>
+        </div>
+        <div class="form-group mb-2">
+            <input type="password" name="password" class="form-control" placeholder="Пароль" required>
+        </div>
+
+        {# Вывод сообщений об ошибках (в т.ч. про неактивного пользователя) #}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-danger" style="font-size: 0.8rem;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <button class="w-100 btn btn-primary" type="submit">Войти</button>
+    </form>
+</div>
