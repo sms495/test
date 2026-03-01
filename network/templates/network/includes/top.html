@@ -1,0 +1,46 @@
+<header data-bs-theme="dark">
+    <div class="collapse text-bg-dark" id="navbarHeader">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-md-7 py-4"><h4>Онлайн платформа торговой сети электроники</h4>
+                </div>
+                <div class="col-sm-4 offset-md-1 py-4"><h4>Меню</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'network:base' %}" class="text-white">Главная</a></li>
+                        <li><a href="{% url 'network:add_product' %}" class="text-white">Добавить продукт</a></li>
+                        <li><a href="{% url 'network:supplier_list' %}" class="text-white">Каталог поставщиков</a></li>
+                        <li><a href="{% url 'network:debt_report' %}" class="text-white">Просмотр задолженности</a></li>
+                        <li>
+                            <form action="{% url 'users:logout' %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-link text-white p-0 m-0">Выход
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a href="#" class="navbar-brand d-flex align-items-center">
+                <strong>
+                    {% if user.is_authenticated %}
+                    {% if user.first_name or user.last_name %}
+                    {{ user.first_name }} {{ user.last_name }}
+                    {% else %}
+                    {{ user.username }} {# Если имя/фамилия не заполнены, выводим логин #}
+                    {% endif %}
+                    {% else %}
+                    Гость
+                    {% endif %}
+                </strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader"
+                    aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </div>
+</header>

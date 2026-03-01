@@ -1,0 +1,71 @@
+{% extends "network/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-4">Каталог поставщиков</h3>
+
+    <!-- Форма фильтрации -->
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-auto">
+            <input type="text" name="city" class="form-control" placeholder="Город..." value="{{ current_city }}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-success">Найти</button>
+            <a href="{% url 'network:supplier_list' %}" class="btn btn-secondary">Сброс</a>
+        </div>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Тип</th>
+                <th>Название</th>
+                <th>Email</th>
+                <th>Страна</th>
+                <th>Город</th>
+                <th>Улица / Дом</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for factory in factories %}
+            <tr>
+                <td>Завод</td>
+                <td>{{ factory.name }}</td>
+                <td>{{ factory.email }}</td>
+                <td>{{ factory.country }}</td>
+                <td>{{ factory.city }}</td>
+                <td>{{ factory.street }}, {{ factory.number_house }}</td>
+            </tr>
+            {% endfor %}
+
+            {% for net in networks %}
+            <tr>
+                <td>Розничная сеть</td>
+                <td>{{ net.name }}</td>
+                <td>{{ net.email }}</td>
+                <td>{{ net.country }}</td>
+                <td>{{ net.city }}</td>
+                <td>{{ net.street }}, {{ net.number_house }}</td>
+            </tr>
+            {% endfor %}
+
+            {% for ent in entrepreneurs %}
+            <tr>
+                <td>ИП</td>
+                <td>{{ ent.name }}</td>
+                <td>{{ ent.email }}</td>
+                <td>{{ ent.country }}</td>
+                <td>{{ ent.city }}</td>
+                <td>{{ ent.street }}, {{ ent.number_house }}</td>
+            </tr>
+            {% endfor %}
+
+            {% if not factories and not networks and not entrepreneurs %}
+            <tr>
+                <td colspan="8" class="text-center">Поставщики не найдены.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
